@@ -613,3 +613,8 @@ h3 { margin: 0 0 8px; font: 700 19px/1.25 var(--label); letter-spacing: 0.5px; c
 .hero-meta { color: var(--text-2); }
 
 .member h3 { margin-bottom: 0; }
+
+.item-art { width: 88px; height: 88px; }
+.item-art img { width: 88px; height: 88px; max-height: none; }
+.item-tip { font-size: 13px; color: var(--text-3); line-height: 1.4; }
+.item-tip b { display: block; font: 700 14px/1.3 var(--label); color: var(--gold-hi); letter-spacing: 0.5px; }
