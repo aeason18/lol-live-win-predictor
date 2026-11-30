@@ -219,18 +219,18 @@ a:hover { color: #fff3c9; }
 .hero-video {
   position: absolute; inset: 0; z-index: -2;
   width: 100%; height: 100%; object-fit: cover;
-  opacity: 0.42;
-  filter: saturate(0.85) contrast(1.05);
+  opacity: 0.72;
+  filter: saturate(0.95) contrast(1.05);
 }
 .hero::before { /* green wash + fade into the page */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(4, 16, 12, 0.35), rgba(4, 16, 12, 0.85) 75%),
-    linear-gradient(180deg, rgba(4, 16, 12, 0.7) 0%, rgba(7, 40, 27, 0.35) 40%, var(--bg) 100%);
+    radial-gradient(ellipse 60% 50% at 50% 48%, rgba(4, 16, 12, 0.55), rgba(4, 16, 12, 0.15) 70%),
+    linear-gradient(180deg, rgba(4, 16, 12, 0.55) 0%, rgba(7, 40, 27, 0.1) 30%, rgba(7, 40, 27, 0.1) 70%, var(--bg) 100%);
 }
 .hero::after { /* faint scanlines for a pixel feel */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.10) 0 1px, transparent 1px 3px);
   mix-blend-mode: multiply;
 }
 .hero-inner { text-align: center; max-width: 860px; }
@@ -597,3 +597,17 @@ h3 { margin: 0 0 8px; font: 700 19px/1.25 var(--label); letter-spacing: 0.5px; c
 
 .nav-links a.btn-gold,
 .nav-links a.btn-gold:hover { color: #1d1406; }
+
+/* the hidden way into the crystal ball page */
+.secret-gem { display: inline-block; opacity: 0.35; transition: opacity 0.3s ease, filter 0.3s ease; }
+.secret-gem img { width: 24px; height: 12px; }
+.secret-gem:hover, .secret-gem:focus-visible { opacity: 1; filter: drop-shadow(0 0 6px var(--emerald-hi)); }
+.oracle { padding-top: 130px; }
+
+.team { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .team { grid-template-columns: repeat(2, 1fr); max-width: none; } }
+@media (max-width: 600px) { .team { grid-template-columns: 1fr; } }
+
+.hero p.lede, .hero-meta, .eyebrow { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 18px rgba(4, 16, 12, 0.9); }
+.hero p.lede { color: #dfe7dc; }
+.hero-meta { color: var(--text-2); }

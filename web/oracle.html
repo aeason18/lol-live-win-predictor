@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crystal ball | LoL Win Overlay</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#04100c">
+  <link rel="icon" href="assets/gem_clean.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header solid">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="/"><img class="pixel" src="assets/gem_clean.png" alt="">Win Overlay</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#model">The model</a>
+        <a href="about.html">About</a>
+        <a class="btn btn-gold btn-sm" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ TRY IT ============ -->
+    <section class="section wrap oracle" id="try" aria-labelledby="try-title">
+      <div class="section-head reveal">
+        <span class="kicker">Try the model</span>
+        <h2 id="try-title">Enter a game at 15:00</h2>
+        <p>These numbers go to our live prediction API, the same 15-minute model as in the app. Pick an example or type your own scoreboard.</p>
+      </div>
+
+      <div class="predictor">
+        <div class="frame reveal"><div class="frame-in">
+          <div class="api-status" id="api-status" data-state="checking" role="status">
+            <span class="dot" aria-hidden="true"></span><span class="txt">Checking the API&hellip;</span>
+          </div>
+
+          <div class="presets" role="group" aria-label="Example games">
+            <span class="label">Examples:</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="blue">Blue ahead</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="even">Even game</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="red">Red ahead</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="close">Close, red has drakes</button>
+          </div>
+
+          <form id="predict-form" novalidate>
+            <table class="stat-table">
+              <thead>
+                <tr><th scope="col">Stat at 15:00</th><th scope="col" class="blue">Blue</th><th scope="col" class="red">Red</th></tr>
+              </thead>
+              <tbody id="stat-rows"></tbody>
+            </table>
+
+            <div class="fb-line">
+              <span>First blood <small>Which team got the first kill</small></span>
+              <div class="fb-row" role="radiogroup" aria-label="First blood">
+                <label class="seg"><input type="radio" name="first_blood" value="1"><span>Blue</span></label>
+                <label class="seg"><input type="radio" name="first_blood" value="0"><span>Red</span></label>
+                <label class="seg"><input type="radio" name="first_blood" value="" checked><span>Not yet</span></label>
+              </div>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit" id="predict-btn">Predict the winner</button>
+              <span class="hint">Takes a moment the first time while the server wakes up.</span>
+            </div>
+          </form>
+        </div></div>
+
+        <div class="result frame reveal"><div class="frame-in ticks">
+          <h3>Prediction</h3>
+          <div class="result-body" id="result" aria-live="polite">
+            <div class="result-empty">
+              <img class="pixel" src="assets/gem_clean.png" alt="">
+              <p>Fill in the scoreboard or pick an example, then press <b>Predict</b>.</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <p>LoL Win Overlay isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        <p>Fonts: Jacquard 12 by Sarah Cadigan-Fried (OFL), Romulus by Hewett Tsoi.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>
+        <a class="secret-gem" href="oracle.html" aria-label="Crystal ball" title=""><img class="pixel" src="assets/gem_clean.png" alt=""></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+  <script src="predict.js" defer></script>
+</body>
+</html>

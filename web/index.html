@@ -25,7 +25,6 @@
       <div class="nav-links" id="nav-links">
         <a href="#features">Features</a>
         <a href="#model">The model</a>
-        <a href="#try">Try it</a>
         <a href="about.html">About</a>
         <a class="btn btn-gold btn-sm" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download</a>
       </div>
@@ -59,7 +58,7 @@
           <div class="hero-meta">
             <span>No install, no account</span>
             <span>Nothing uploaded</span>
-            <a href="#try">Or try the model in your browser &darr;</a>
+            <span>Free</span>
           </div>
         </div>
       </div>
@@ -198,66 +197,6 @@
       </div>
     </section>
 
-    <!-- ============ TRY IT ============ -->
-    <section class="section wrap" id="try" aria-labelledby="try-title">
-      <div class="section-head reveal">
-        <span class="kicker">Try the model</span>
-        <h2 id="try-title">Enter a game at 15:00</h2>
-        <p>These numbers go to our live prediction API, the same 15-minute model as in the app. Pick an example or type your own scoreboard.</p>
-      </div>
-
-      <div class="predictor">
-        <div class="frame reveal"><div class="frame-in">
-          <div class="api-status" id="api-status" data-state="checking" role="status">
-            <span class="dot" aria-hidden="true"></span><span class="txt">Checking the API&hellip;</span>
-          </div>
-
-          <div class="presets" role="group" aria-label="Example games">
-            <span class="label">Examples:</span>
-            <button type="button" class="btn btn-ghost btn-sm" data-preset="blue">Blue ahead</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-preset="even">Even game</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-preset="red">Red ahead</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-preset="close">Close, red has drakes</button>
-          </div>
-
-          <form id="predict-form" novalidate>
-            <table class="stat-table">
-              <thead>
-                <tr><th scope="col">Stat at 15:00</th><th scope="col" class="blue">Blue</th><th scope="col" class="red">Red</th></tr>
-              </thead>
-              <tbody id="stat-rows"></tbody>
-            </table>
-
-            <div class="fb-line">
-              <span>First blood <small>Which team got the first kill</small></span>
-              <div class="fb-row" role="radiogroup" aria-label="First blood">
-                <label class="seg"><input type="radio" name="first_blood" value="1"><span>Blue</span></label>
-                <label class="seg"><input type="radio" name="first_blood" value="0"><span>Red</span></label>
-                <label class="seg"><input type="radio" name="first_blood" value="" checked><span>Not yet</span></label>
-              </div>
-            </div>
-
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-
-            <div class="form-actions">
-              <button class="btn btn-gold" type="submit" id="predict-btn">Predict the winner</button>
-              <span class="hint">Takes a moment the first time while the server wakes up.</span>
-            </div>
-          </form>
-        </div></div>
-
-        <div class="result frame reveal"><div class="frame-in ticks">
-          <h3>Prediction</h3>
-          <div class="result-body" id="result" aria-live="polite">
-            <div class="result-empty">
-              <img class="pixel" src="assets/gem_clean.png" alt="">
-              <p>Fill in the scoreboard or pick an example, then press <b>Predict</b>.</p>
-            </div>
-          </div>
-        </div></div>
-      </div>
-    </section>
-
     <!-- ============ DOWNLOAD ============ -->
     <section class="section wrap download-band" id="download" aria-labelledby="dl-title">
       <div class="frame reveal"><div class="frame-in ticks">
@@ -285,12 +224,11 @@
       <div class="foot-links">
         <a href="about.html">About</a>
         <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>
-        <a href="https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/docs">API docs</a>
+        <a class="secret-gem" href="oracle.html" aria-label="Crystal ball" title=""><img class="pixel" src="assets/gem_clean.png" alt=""></a>
       </div>
     </div>
   </footer>
 
   <script src="site.js" defer></script>
-  <script src="predict.js" defer></script>
 </body>
 </html>

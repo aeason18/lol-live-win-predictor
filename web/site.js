@@ -48,6 +48,19 @@
     };
     apply();
     still.addEventListener?.("change", apply);
+    // `loop` normally restarts it; this is a backup for browsers that stop at the end anyway.
+    hero.addEventListener("ended", () => {
+      if (still.matches) return;
+      hero.currentTime = 0;
+      hero.play().catch(() => {});
+    });
+  }
+
+  // The demo player also starts over when it reaches the end.
+  const demoLoop = document.getElementById("demo-video");
+  if (demoLoop) {
+    demoLoop.loop = true;
+    demoLoop.addEventListener("ended", () => { demoLoop.currentTime = 0; demoLoop.play().catch(() => {}); });
   }
 
   // The demo player starts (muted) when it scrolls into view and pauses when it leaves.
