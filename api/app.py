@@ -17,6 +17,7 @@ from typing import Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
@@ -92,6 +93,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="LoL 15-minute win predictor", lifespan=lifespan)
+
+# Let the browser frontend (Vercel) call the API from another origin. The API is public, read-only
+# and uses no cookies or auth headers, so any origin may call it; credentials stay off.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 def model_loaded() -> bool:
