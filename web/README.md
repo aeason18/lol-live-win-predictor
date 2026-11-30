@@ -12,7 +12,7 @@ is the small gem in the footer, and the page is marked `noindex`.
 | `styles.css` | Green-crystal and gold-frame theme, matching the overlay's gem art |
 | `site.js` | Header, mobile menu, scroll reveals, video playback |
 | `predict.js` | The prediction form on `oracle.html`: input checks, `POST /predict`, loading, result and error states |
-| `media/` | `hero-loop.mp4` (cut so its last frame blends into its first, for a seamless loop), `demo.mp4`, posters |
+| `media/` | `hero-gameplay.mp4` (the in-game part, cut so its last frame blends into its first, for a seamless loop), `demo.mp4`, posters |
 | `vercel.json` | Clean URLs and cache headers |
 
 The API URL is at the top of `predict.js`. The download button links to the latest GitHub Release
@@ -22,3 +22,6 @@ The API URL is at the top of `predict.js`. The download button links to the late
 Framework Preset "Other", no build command. Every push to `main` redeploys.
 
 **Preview locally:** `py -m http.server 8000 --directory web`, then open http://127.0.0.1:8000.
+
+Media files are revalidated on every visit (`vercel.json`). If you replace a video, giving it a new name is still the
+surest way to make every browser pick it up right away.
