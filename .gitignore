@@ -27,3 +27,6 @@ settings.json
 dist/
 build/
 *.spec
+
+# Raw screen recordings (the site uses compressed copies in web/media/).
+/*.mp4

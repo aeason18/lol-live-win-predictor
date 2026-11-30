@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoL Win Overlay | Live win chance for League of Legends</title>
+  <meta name="description" content="A free Windows overlay that reads your live League of Legends game and shows each team's chance to win at 10:00 and 15:00, plus next-item and champion-select tips.">
+  <meta name="theme-color" content="#04100c">
+  <meta property="og:title" content="LoL Win Overlay">
+  <meta property="og:description" content="Know your odds at 15:00. A live win-chance overlay for League of Legends.">
+  <meta property="og:image" content="media/demo-poster.jpg">
+  <link rel="icon" href="assets/gem_clean.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="/"><img class="pixel" src="assets/gem_clean.png" alt="">Win Overlay</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#features">Features</a>
+        <a href="#model">The model</a>
+        <a href="#try">Try it</a>
+        <a href="about.html">About</a>
+        <a class="btn btn-gold btn-sm" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto"
+             poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="media/hero-loop.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-inner wrap">
+        <img class="hero-gem pixel" src="assets/gem_clean.png" alt="">
+        <span class="eyebrow">League of Legends &middot; Live win overlay</span>
+        <h1 id="hero-title">Know your odds<br>at <span class="gold">15:00</span></h1>
+        <p class="lede">A small crystal on your screen reads the live game and tells you each team's chance to win, using only what you can already see on the scoreboard.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-download" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">
+            <span class="frame"><span class="frame-in ticks">
+              <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></svg>
+              <span>
+                <span class="dl-main">Download for Windows</span>
+                <span class="dl-sub">v1.0 &middot; 36 MB &middot; Windows 10 / 11 &middot; free</span>
+              </span>
+            </span></span>
+          </a>
+          <div class="hero-meta">
+            <span>No install, no account</span>
+            <span>Nothing uploaded</span>
+            <a href="#try">Or try the model in your browser &darr;</a>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#demo" aria-label="Scroll to the demo">SCROLL</a>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <div class="stats wrap reveal">
+      <div class="frame"><div class="frame-in">
+        <div class="stat"><b>8,159</b><span>ranked games studied</span></div>
+        <div class="stat"><b>0.84</b><span>AUC on held-out games</span></div>
+        <div class="stat"><b>8</b><span>stats you can see in game</span></div>
+        <div class="stat"><b>0</b><span>bytes of your games uploaded</span></div>
+      </div></div>
+    </div>
+
+    <!-- ============ DEMO ============ -->
+    <section class="section wrap" id="demo" aria-labelledby="demo-title">
+      <div class="section-head reveal">
+        <span class="kicker">See it in action</span>
+        <h2 id="demo-title">From champ select to 15:00</h2>
+        <p>A real game, start to finish: the lookup panel opens in champion select, the item box suggests your start, and the crystal shows up with the win chance at 10:00 and 15:00.</p>
+      </div>
+      <div class="showcase">
+        <div class="frame reveal"><div class="frame-in">
+          <video controls muted loop playsinline preload="metadata" poster="media/demo-poster.jpg" id="demo-video">
+            <source src="media/demo.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="media/demo.mp4">Download it</a> instead.
+          </video>
+        </div></div>
+        <div class="callouts reveal">
+          <div class="callout"><span class="num">1</span><div><h3>Champion select</h3><p>A panel pops up with the most-picked rune pages and the best and worst lane matchups for your champion.</p></div></div>
+          <div class="callout"><span class="num">2</span><div><h3>Loading in</h3><p>The item box shows your champion's starting item, then the next part of your build each time you shop.</p></div></div>
+          <div class="callout"><span class="num">3</span><div><h3>10:00 and 15:00</h3><p>The crystal appears with your team's win chance for 45 seconds, then gets out of the way. Clicks go straight through it.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <div class="section-head center reveal">
+        <span class="kicker">Features</span>
+        <h2 id="features-title">Everything in one small crystal</h2>
+        <p>It runs in your system tray and follows every game you play, with no terminal and no setup.</p>
+      </div>
+      <div class="cards">
+        <article class="card frame reveal"><div class="frame-in ticks">
+          <div class="card-top">
+            <div class="card-art gem-duo"><img class="pixel" src="assets/gem_clean.png" alt="Clean crystal"><img class="pixel" src="assets/gem_cracked.png" alt="Cracked crystal"></div>
+          </div>
+          <h3>Live win chance</h3>
+          <p>At 10:00 and 15:00 the crystal shows your team's chance to win and how much it moved since the last read.</p>
+          <ul>
+            <li>Clean gold border when you're 50% or better, cracked when you're behind</li>
+            <li>Shows for 45 seconds, then fades away</li>
+          </ul>
+        </div></article>
+
+        <article class="card frame reveal"><div class="frame-in ticks">
+          <div class="card-top"><div class="card-art"><img class="pixel" src="assets/item_frame.png" alt="" style="width:56px;height:56px"></div></div>
+          <h3>Next-item box</h3>
+          <p>Tells you what to buy next, learned slot by slot from Emerald+ ranked games, so expensive late items don't skew the early picks.</p>
+          <ul>
+            <li>Starting item, then the next part of your build</li>
+            <li>Reminds you when you can afford the whole item</li>
+          </ul>
+        </div></article>
+
+        <article class="card frame reveal"><div class="frame-in ticks">
+          <div class="card-top"><div class="card-art">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--gold-hi)" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path d="M11 7.5v7M7.5 11h7" stroke="var(--emerald-hi)"/></svg>
+          </div></div>
+          <h3>Champion-select lookup</h3>
+          <p>Opens on its own when champ select starts and closes when it ends. Type to search any champion.</p>
+          <ul>
+            <li>Most-picked rune pages</li>
+            <li>Best and worst lane matchups, with thin samples marked</li>
+          </ul>
+        </div></article>
+
+        <article class="card frame reveal"><div class="frame-in ticks">
+          <div class="card-top"><div class="card-art">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--gold-hi)" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/><path d="M14.5 13.5l2 2M14.5 13.5l-1 -3.5 3.5 1z" stroke="var(--emerald-hi)"/></svg>
+          </div></div>
+          <h3>Stays out of your way</h3>
+          <p>One .exe that lives in the tray. It never touches the game: it only reads Riot's official local APIs.</p>
+          <ul>
+            <li>Click-through, always on top, Borderless or Windowed</li>
+            <li>Start with Windows, drag to move (Ctrl+Alt+D)</li>
+          </ul>
+        </div></article>
+      </div>
+    </section>
+
+    <!-- ============ MODEL ============ -->
+    <section class="section wrap" id="model" aria-labelledby="model-title">
+      <div class="section-head reveal">
+        <span class="kicker">The model</span>
+        <h2 id="model-title">What it looks at, and why it works</h2>
+        <p>The prediction comes from a logistic regression trained on thousands of ranked games. It only uses stats any player can see during the game, compared as blue minus red.</p>
+      </div>
+
+      <div class="model-grid">
+        <div class="weights frame reveal"><div class="frame-in">
+          <h3>The 8 features</h3>
+          <p class="note">How much each lead moves the 15:00 prediction (size of the standardized weight in the shipped model).</p>
+          <div class="wrow"><span class="wlabel">Kill lead</span><span class="wbar"><i style="--w:100%"></i></span><span class="wval">0.50</span></div>
+          <div class="wrow"><span class="wlabel">CS lead</span><span class="wbar"><i style="--w:88%"></i></span><span class="wval">0.44</span></div>
+          <div class="wrow"><span class="wlabel">Level lead</span><span class="wbar"><i style="--w:83%"></i></span><span class="wval">0.42</span></div>
+          <div class="wrow"><span class="wlabel">Dragon lead</span><span class="wbar"><i style="--w:71%"></i></span><span class="wval">0.36</span></div>
+          <div class="wrow"><span class="wlabel">Tower lead</span><span class="wbar"><i style="--w:50%"></i></span><span class="wval">0.25</span></div>
+          <div class="wrow"><span class="wlabel">Assist lead</span><span class="wbar"><i style="--w:34%"></i></span><span class="wval">0.17</span></div>
+          <div class="wrow"><span class="wlabel">Void grub lead</span><span class="wbar"><i style="--w:24%"></i></span><span class="wval">0.12</span></div>
+          <div class="wrow"><span class="wlabel">First blood</span><span class="wbar"><i style="--w:7%"></i></span><span class="wval">&asymp;0</span></div>
+          <p class="not-used">Not used: <s>gold</s>, <s>items</s>, <s>vision</s>, <s>XP</s>. The live game doesn't show them for the enemy team, so the model doesn't rely on them either.</p>
+        </div></div>
+
+        <div class="why reveal">
+          <div class="why-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div><h3>Fair by design</h3><p>Every input is something you can check on the Tab scoreboard yourself. It gives no hidden information and needs no API key or account.</p></div>
+          </div>
+          <div class="why-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <div><h3>Tested honestly</h3><p>It beat random forest, gradient boosting and two baselines in nested cross-validation. 1,632 games were locked away (and fingerprinted) before training; on those it scored <b>AUC 0.84</b> and <b>77% accuracy</b>.</p></div>
+          </div>
+          <div class="why-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div><h3>Private and light</h3><p>The model is a handful of numbers that run on your own PC, reading Riot's local game API once a second. Your games are never uploaded.</p></div>
+          </div>
+          <div class="why-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><h3>Odds you can trust</h3><p>It gives real probabilities, not just a winner. On the held-out games its chances were off by only about 3 points on average (calibration error 0.03), so 70% really means about 70%.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRY IT ============ -->
+    <section class="section wrap" id="try" aria-labelledby="try-title">
+      <div class="section-head reveal">
+        <span class="kicker">Try the model</span>
+        <h2 id="try-title">Enter a game at 15:00</h2>
+        <p>These numbers go to our live prediction API, the same 15-minute model as in the app. Pick an example or type your own scoreboard.</p>
+      </div>
+
+      <div class="predictor">
+        <div class="frame reveal"><div class="frame-in">
+          <div class="api-status" id="api-status" data-state="checking" role="status">
+            <span class="dot" aria-hidden="true"></span><span class="txt">Checking the API&hellip;</span>
+          </div>
+
+          <div class="presets" role="group" aria-label="Example games">
+            <span class="label">Examples:</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="blue">Blue ahead</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="even">Even game</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="red">Red ahead</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-preset="close">Close, red has drakes</button>
+          </div>
+
+          <form id="predict-form" novalidate>
+            <table class="stat-table">
+              <thead>
+                <tr><th scope="col">Stat at 15:00</th><th scope="col" class="blue">Blue</th><th scope="col" class="red">Red</th></tr>
+              </thead>
+              <tbody id="stat-rows"></tbody>
+            </table>
+
+            <div class="fb-line">
+              <span>First blood <small>Which team got the first kill</small></span>
+              <div class="fb-row" role="radiogroup" aria-label="First blood">
+                <label class="seg"><input type="radio" name="first_blood" value="1"><span>Blue</span></label>
+                <label class="seg"><input type="radio" name="first_blood" value="0"><span>Red</span></label>
+                <label class="seg"><input type="radio" name="first_blood" value="" checked><span>Not yet</span></label>
+              </div>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit" id="predict-btn">Predict the winner</button>
+              <span class="hint">Takes a moment the first time while the server wakes up.</span>
+            </div>
+          </form>
+        </div></div>
+
+        <div class="result frame reveal"><div class="frame-in ticks">
+          <h3>Prediction</h3>
+          <div class="result-body" id="result" aria-live="polite">
+            <div class="result-empty">
+              <img class="pixel" src="assets/gem_clean.png" alt="">
+              <p>Fill in the scoreboard or pick an example, then press <b>Predict</b>.</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="section wrap download-band" id="download" aria-labelledby="dl-title">
+      <div class="frame reveal"><div class="frame-in ticks">
+        <div>
+          <span class="kicker" style="color:var(--gold-hi)">Free download</span>
+          <h2 id="dl-title">Bring the crystal to your next game</h2>
+          <a class="btn btn-gold" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download LoLWinOverlay.exe</a>
+          <p class="fine">Version 1.0 for Windows 10/11. Prefer to run it from source? It's all on <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>.</p>
+        </div>
+        <ol class="steps">
+          <li><span><b>Run the .exe.</b> It's unsigned, so Windows SmartScreen may ask first: choose <i>More info &rarr; Run anyway</i>.</span></li>
+          <li><span><b>Set League to Borderless or Windowed.</b> Overlays can't draw over exclusive fullscreen.</span></li>
+          <li><span><b>Play.</b> The gem icon sits in your tray. Right-click it to move the box or start with Windows.</span></li>
+        </ol>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <p>LoL Win Overlay isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        <p>Fonts: Jacquard 12 by Sarah Cadigan-Fried (OFL), Romulus by Hewett Tsoi.</p>
+      </div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>
+        <a href="https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/docs">API docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+  <script src="predict.js" defer></script>
+</body>
+</html>
