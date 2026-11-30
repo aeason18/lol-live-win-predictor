@@ -16,6 +16,11 @@ def _icon_image(sprite):
 
 def start_tray(sprite, send):
     """Show the tray icon on its own thread. `send(cmd)` hands "drag", "lookup" or "quit" to the overlay."""
+    try:
+        lol_startup.follow_moves()
+    except OSError as exc:  # never let the registry stop the overlay from starting
+        print(f"Couldn't update start-with-Windows: {exc}")
+
     def toggle_startup(icon, item):
         lol_startup.set_enabled(not lol_startup.enabled())
 

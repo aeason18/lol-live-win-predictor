@@ -24,6 +24,21 @@ def enabled():
         return False
 
 
+def follow_moves():
+    """If start-with-Windows is on but points at another copy of the .exe (an older build, or one
+    that was moved), point it at this one, so Windows doesn't keep launching a stale version."""
+    if not getattr(sys, "frozen", False):
+        return  # running from source: leave the installed .exe's entry alone
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            current = winreg.QueryValueEx(key, NAME)[0]
+    except OSError:
+        return  # switched off: nothing to update
+    if current != _command():
+        print(f"Start with Windows pointed at {current}; updating it to this copy.")
+        set_enabled(True)
+
+
 def set_enabled(on):
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
         if on:
