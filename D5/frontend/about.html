@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | LoL Win Overlay</title>
+  <meta name="description" content="How the LoL Win Overlay works, the data and model behind it, the tech stack, and the team that built it.">
+  <meta name="theme-color" content="#04100c">
+  <link rel="icon" href="assets/gem_clean.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header solid">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="/"><img class="pixel" src="assets/gem_clean.png" alt="">Win Overlay</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#model">The model</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a class="btn btn-gold btn-sm" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero wrap">
+      <span class="eyebrow">About the project</span>
+      <h1>Reading the Rift</h1>
+      <p>We wanted a second opinion on the question every player asks at 15 minutes, "are we actually winning?", and an honest answer that only uses what's on the scoreboard.</p>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <!-- ============ THE PROJECT ============ -->
+    <section class="section wrap" aria-labelledby="problem-title">
+      <div class="section-head reveal">
+        <span class="kicker">The problem</span>
+        <h2 id="problem-title">Gut feeling vs. the numbers</h2>
+      </div>
+      <div class="prose reveal">
+        <p>Mid-game, players misjudge where they stand all the time. A few early kills can feel like a win while the other team quietly leads in CS, levels and dragons. We set out to turn the live scoreboard into a calibrated win chance, show it at two moments that matter (10:00 and 15:00), and do it without any information a player couldn't already see.</p>
+        <p>Along the way the overlay picked up two more helpers players asked for: a next-item suggestion based on what high-ranked players build, and a champion-select panel with rune pages and lane matchups.</p>
+      </div>
+
+      <div class="pipeline reveal" aria-label="How a prediction is made">
+        <div class="pipe-step"><div class="frame"><div class="frame-in">Live game</div></div><p>Riot's Live Client Data API on your PC (127.0.0.1:2999)</p></div>
+        <div class="pipe-step"><div class="frame"><div class="frame-in">Team stats</div></div><p>Levels, CS, kills, assists, towers, dragons, grubs, first blood</p></div>
+        <div class="pipe-step"><div class="frame"><div class="frame-in">Blue &minus; red</div></div><p>8 differences, scaled and fed to the logistic regression</p></div>
+        <div class="pipe-step"><div class="frame"><div class="frame-in">The crystal</div></div><p>Your team's win chance, clean or cracked, at 10:00 and 15:00</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="data-title">
+      <div class="section-head reveal">
+        <span class="kicker">Data and model</span>
+        <h2 id="data-title">Built on ranked games, tested on ones it never saw</h2>
+        <p>8,159 ranked matches from patches 16.18 to 16.20, spread across all eight rank tiers from Iron to Master+. We dropped anything a live game can't show for both teams (gold, XP, plates, wards) and games that ended before the 15:00 snapshot.</p>
+      </div>
+      <div class="prose reveal">
+        <p>Before any modelling, 20% of matches (1,632) were set aside as a test set and fingerprinted with SHA-256, so we could prove later that it never changed. On the remaining 6,527 games we compared a coin-flip baseline, a kills-only baseline, logistic regression (with and without interaction terms), gradient boosting and a random forest, all on the same 15 cross-validation splits with nested tuning.</p>
+        <p>Plain logistic regression had the best log loss, so we kept the simplest model. It was then scored once on the held-out games:</p>
+      </div>
+      <div class="metrics">
+        <div class="metric frame reveal"><div class="frame-in"><b>0.843</b><span>AUC on 1,632 held-out games</span></div></div>
+        <div class="metric frame reveal"><div class="frame-in"><b>76.5%</b><span>accuracy picking the winner at 15:00</span></div></div>
+        <div class="metric frame reveal"><div class="frame-in"><b>0.03</b><span>calibration error: 70% means about 70%</span></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="stack-title">
+      <div class="section-head reveal">
+        <span class="kicker">Tech stack</span>
+        <h2 id="stack-title">How it's put together</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="frame reveal"><div class="frame-in">
+          <h3>Desktop overlay</h3>
+          <p>A single Windows .exe: a click-through, always-on-top window with pixel-art sprites, a tray icon, and polling of Riot's local game and client APIs.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Pillow</span><span class="tag">pystray</span><span class="tag">PyInstaller</span></div>
+        </div></div>
+        <div class="frame reveal"><div class="frame-in">
+          <h3>Data and modelling</h3>
+          <p>Match collection through the Riot API, data audits and model comparison in notebooks, builds learned slot by slot from Emerald+ games.</p>
+          <div class="tags"><span class="tag">Riot API</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Jupyter</span></div>
+        </div></div>
+        <div class="frame reveal"><div class="frame-in">
+          <h3>Prediction API</h3>
+          <p>The 15-minute model as a fitted pipeline with a custom team-difference step, served over HTTP with input validation and hosted on Modal.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">joblib</span><span class="tag">Modal</span></div>
+        </div></div>
+        <div class="frame reveal"><div class="frame-in">
+          <h3>Website and dashboard</h3>
+          <p>This site is plain HTML, CSS and JavaScript on Vercel. A Streamlit dashboard over Supabase explores the training data.</p>
+          <div class="tags"><span class="tag">Vercel</span><span class="tag">Streamlit</span><span class="tag">Supabase</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section wrap" id="team" aria-labelledby="team-title">
+      <div class="section-head center reveal">
+        <span class="kicker">About us</span>
+        <h2 id="team-title">The team</h2>
+        <p>Four of us built this, from raw ranked games to the crystal on your screen.</p>
+      </div>
+      <div class="team">
+        <article class="member frame reveal"><div class="frame-in ticks">
+          <div class="avatar"><img src="https://github.com/aeason18.png?size=192" alt="" loading="lazy" width="90" height="90"></div>
+          <h3><a href="https://github.com/aeason18">aeason18</a></h3>
+        </div></article>
+        <article class="member frame reveal"><div class="frame-in ticks">
+          <div class="avatar"><img src="https://github.com/dvnzil.png?size=192" alt="" loading="lazy" width="90" height="90"></div>
+          <h3><a href="https://github.com/dvnzil">dvnzil</a></h3>
+        </div></article>
+        <article class="member frame reveal"><div class="frame-in ticks">
+          <div class="avatar"><img src="https://github.com/AlexN124.png?size=192" alt="" loading="lazy" width="90" height="90"></div>
+          <h3><a href="https://github.com/AlexN124">AlexN124</a></h3>
+        </div></article>
+        <article class="member frame reveal"><div class="frame-in ticks">
+          <div class="avatar"><img src="https://github.com/aboutana.png?size=192" alt="" loading="lazy" width="90" height="90"></div>
+          <h3><a href="https://github.com/aboutana">aboutana</a></h3>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="section wrap download-band" aria-labelledby="dl-title">
+      <div class="frame reveal"><div class="frame-in ticks">
+        <div>
+          <span class="kicker" style="color:var(--gold-hi)">Free download</span>
+          <h2 id="dl-title">Try it in your next game</h2>
+          <a class="btn btn-gold" href="https://github.com/aeason18/lol-live-win-predictor/releases/latest/download/LoLWinOverlay.exe">Download LoLWinOverlay.exe</a>
+          <p class="fine">Or read the code on <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>.</p>
+        </div>
+        <ol class="steps">
+          <li><span><b>Run the .exe.</b> SmartScreen may ask first: <i>More info &rarr; Run anyway</i>.</span></li>
+          <li><span><b>Borderless or Windowed</b> mode in League.</span></li>
+          <li><span><b>Play.</b> The crystal shows up at 10:00 and 15:00.</span></li>
+        </ol>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <p>LoL Win Overlay isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        <p>Fonts: Jacquard 12 by Sarah Cadigan-Fried (OFL), Romulus by Hewett Tsoi.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="https://github.com/aeason18/lol-live-win-predictor">GitHub</a>
+        <a class="secret-gem" href="oracle.html" aria-label="Crystal ball" title=""><img class="pixel" src="assets/gem_clean.png" alt=""></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
