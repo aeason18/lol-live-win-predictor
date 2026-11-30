@@ -1,0 +1,443 @@
+{
+  "info": {
+    "_postman_id": "9cec2c8e-4b6d-4e52-8e57-9204044da967",
+    "name": "LoL Win Predictor - D5 (deployed API)",
+    "description": "Tests for the deployed Modal API that the website (https://win-rift.vercel.app) calls. Run the whole collection with the Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Status is ok', () => pm.expect(j.status).to.eql('ok'));",
+              "pm.test('Model is loaded', () => pm.expect(j.model_loaded).to.be.true);",
+              "pm.test('Answers within 30 s (allows for a cold start)', () => pm.expect(pm.response.responseTime).to.be.below(30000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Service is up and the model bundle loaded at startup."
+      }
+    },
+    {
+      "name": "GET /pipeline-info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Pipeline steps are team_diff, scaler, logreg', () => pm.expect(j.steps).to.eql(['team_diff', 'scaler', 'logreg']));",
+              "pm.test('Uses the 8 live features', () => pm.expect(j.metadata.features).to.have.lengthOf(8));",
+              "pm.test('Trained on 6,527 matches', () => pm.expect(j.metadata.n_training_rows).to.eql(6527));",
+              "pm.test('Cross-validated AUC above 0.8', () => pm.expect(j.metadata.cv_metrics.auc).to.be.above(0.8));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/pipeline-info",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "pipeline-info"
+          ]
+        },
+        "description": "Metadata of the deployed pipeline."
+      }
+    },
+    {
+      "name": "POST /predict - blue ahead",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns both probabilities and the 8 diff features', () => {",
+              "  pm.expect(j).to.have.all.keys('blue_win_probability', 'red_win_probability', 'diff_features');",
+              "  pm.expect(j.diff_features).to.have.all.keys('level_sum_diff','cs_diff','kills_diff','assists_diff','towers_diff','dragons_diff','voidgrubs_diff','blue_first_blood');",
+              "});",
+              "pm.test('Probabilities are between 0 and 1 and add up to 1', () => {",
+              "  pm.expect(j.blue_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.red_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.blue_win_probability + j.red_win_probability).to.be.closeTo(1, 1e-6);",
+              "});",
+              "pm.test('Blue is favoured above 90%', () => pm.expect(j.blue_win_probability).to.be.above(0.9));",
+              "pm.test('Diffs are blue minus red', () => { pm.expect(j.diff_features.kills_diff).to.eql(6); pm.expect(j.diff_features.cs_diff).to.eql(80); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "Blue leads in every stat, so blue should be a clear favourite.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 55,\n  \"red_level_sum\": 47,\n  \"blue_cs\": 340,\n  \"red_cs\": 260,\n  \"blue_kills\": 7,\n  \"red_kills\": 1,\n  \"blue_assists\": 12,\n  \"red_assists\": 2,\n  \"blue_towers\": 3,\n  \"red_towers\": 0,\n  \"blue_dragons\": 1,\n  \"red_dragons\": 0,\n  \"blue_voidgrubs\": 2,\n  \"red_voidgrubs\": 0,\n  \"blue_first_blood\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /predict - red ahead",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns both probabilities and the 8 diff features', () => {",
+              "  pm.expect(j).to.have.all.keys('blue_win_probability', 'red_win_probability', 'diff_features');",
+              "  pm.expect(j.diff_features).to.have.all.keys('level_sum_diff','cs_diff','kills_diff','assists_diff','towers_diff','dragons_diff','voidgrubs_diff','blue_first_blood');",
+              "});",
+              "pm.test('Probabilities are between 0 and 1 and add up to 1', () => {",
+              "  pm.expect(j.blue_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.red_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.blue_win_probability + j.red_win_probability).to.be.closeTo(1, 1e-6);",
+              "});",
+              "pm.test('Red is favoured above 90%', () => pm.expect(j.red_win_probability).to.be.above(0.9));",
+              "pm.test('Kill diff is negative', () => pm.expect(j.diff_features.kills_diff).to.eql(-6));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "Red leads in every stat, so red should be a clear favourite.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 46,\n  \"red_level_sum\": 54,\n  \"blue_cs\": 255,\n  \"red_cs\": 330,\n  \"blue_kills\": 2,\n  \"red_kills\": 8,\n  \"blue_assists\": 3,\n  \"red_assists\": 13,\n  \"blue_towers\": 0,\n  \"red_towers\": 2,\n  \"blue_dragons\": 0,\n  \"red_dragons\": 1,\n  \"blue_voidgrubs\": 0,\n  \"red_voidgrubs\": 3,\n  \"blue_first_blood\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /predict - even game, no first blood",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns both probabilities and the 8 diff features', () => {",
+              "  pm.expect(j).to.have.all.keys('blue_win_probability', 'red_win_probability', 'diff_features');",
+              "  pm.expect(j.diff_features).to.have.all.keys('level_sum_diff','cs_diff','kills_diff','assists_diff','towers_diff','dragons_diff','voidgrubs_diff','blue_first_blood');",
+              "});",
+              "pm.test('Probabilities are between 0 and 1 and add up to 1', () => {",
+              "  pm.expect(j.blue_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.red_win_probability).to.be.within(0, 1);",
+              "  pm.expect(j.blue_win_probability + j.red_win_probability).to.be.closeTo(1, 1e-6);",
+              "});",
+              "pm.test('Close to 50/50', () => pm.expect(j.blue_win_probability).to.be.within(0.45, 0.55));",
+              "pm.test('Missing first blood is treated as neutral (0.5)', () => pm.expect(j.diff_features.blue_first_blood).to.eql(0.5));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "Identical teams and no first blood yet (null): close to 50/50.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 50,\n  \"red_level_sum\": 50,\n  \"blue_cs\": 300,\n  \"red_cs\": 300,\n  \"blue_kills\": 2,\n  \"red_kills\": 2,\n  \"blue_assists\": 4,\n  \"red_assists\": 4,\n  \"blue_towers\": 1,\n  \"red_towers\": 1,\n  \"blue_dragons\": 1,\n  \"red_dragons\": 1,\n  \"blue_voidgrubs\": 1,\n  \"red_voidgrubs\": 1,\n  \"blue_first_blood\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "OPTIONS /predict - browser CORS preflight",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Preflight succeeds', () => pm.response.to.have.status(200));",
+              "pm.test('Any origin may call it', () => pm.expect(pm.response.headers.get('access-control-allow-origin')).to.eql('*'));",
+              "pm.test('POST is allowed', () => pm.expect(pm.response.headers.get('access-control-allow-methods')).to.include('POST'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "https://win-rift.vercel.app"
+          },
+          {
+            "key": "Access-Control-Request-Method",
+            "value": "POST"
+          },
+          {
+            "key": "Access-Control-Request-Headers",
+            "value": "content-type"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "The check a browser makes before the website POSTs to the API."
+      }
+    },
+    {
+      "name": "POST /predict - negative value (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejected with 422', () => pm.response.to.have.status(422));",
+              "pm.test('Error names the bad field', () => pm.expect(pm.response.json().detail[0].loc).to.include('blue_kills'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "blue_kills = -5 is out of range.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 55,\n  \"red_level_sum\": 47,\n  \"blue_cs\": 340,\n  \"red_cs\": 260,\n  \"blue_kills\": -5,\n  \"red_kills\": 1,\n  \"blue_assists\": 12,\n  \"red_assists\": 2,\n  \"blue_towers\": 3,\n  \"red_towers\": 0,\n  \"blue_dragons\": 1,\n  \"red_dragons\": 0,\n  \"blue_voidgrubs\": 2,\n  \"red_voidgrubs\": 0,\n  \"blue_first_blood\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /predict - missing field (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejected with 422', () => pm.response.to.have.status(422));",
+              "pm.test('Error says red_cs is missing', () => { const d = pm.response.json().detail[0]; pm.expect(d.type).to.eql('missing'); pm.expect(d.loc).to.include('red_cs'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "red_cs is left out.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 55,\n  \"red_level_sum\": 47,\n  \"blue_cs\": 340,\n  \"blue_kills\": 7,\n  \"red_kills\": 1,\n  \"blue_assists\": 12,\n  \"red_assists\": 2,\n  \"blue_towers\": 3,\n  \"red_towers\": 0,\n  \"blue_dragons\": 1,\n  \"red_dragons\": 0,\n  \"blue_voidgrubs\": 2,\n  \"red_voidgrubs\": 0,\n  \"blue_first_blood\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /predict - wrong type (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejected with 422', () => pm.response.to.have.status(422));",
+              "pm.test('Error names the bad field', () => pm.expect(pm.response.json().detail[0].loc).to.include('blue_towers'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "description": "blue_towers is text instead of a number.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"blue_level_sum\": 55,\n  \"red_level_sum\": 47,\n  \"blue_cs\": 340,\n  \"red_cs\": 260,\n  \"blue_kills\": 7,\n  \"red_kills\": 1,\n  \"blue_assists\": 12,\n  \"red_assists\": 2,\n  \"blue_towers\": \"three\",\n  \"red_towers\": 0,\n  \"blue_dragons\": 1,\n  \"red_dragons\": 0,\n  \"blue_voidgrubs\": 2,\n  \"red_voidgrubs\": 0,\n  \"blue_first_blood\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /does-not-exist (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Not found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/does-not-exist",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "does-not-exist"
+          ]
+        },
+        "description": "Unknown routes return 404."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run"
+    }
+  ]
+}

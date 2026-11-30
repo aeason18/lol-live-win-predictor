@@ -1,0 +1,87 @@
+newman
+
+LoL Win Predictor - D5 (deployed API)
+
+→ GET /health
+  GET https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/health [200 OK, 267B, 6.4s]
+  √  Status is 200
+  √  Status is ok
+  √  Model is loaded
+  √  Answers within 30 s (allows for a cold start)
+
+→ GET /pipeline-info
+  GET https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/pipeline-info [200 OK, 933B, 62ms]
+  √  Status is 200
+  √  Pipeline steps are team_diff, scaler, logreg
+  √  Uses the 8 live features
+  √  Trained on 6,527 matches
+  √  Cross-validated AUC above 0.8
+
+→ POST /predict - blue ahead
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [200 OK, 467B, 102ms]
+  √  Status is 200
+  √  Returns both probabilities and the 8 diff features
+  √  Probabilities are between 0 and 1 and add up to 1
+  √  Blue is favoured above 90%
+  √  Diffs are blue minus red
+
+→ POST /predict - red ahead
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [200 OK, 474B, 82ms]
+  √  Status is 200
+  √  Returns both probabilities and the 8 diff features
+  √  Probabilities are between 0 and 1 and add up to 1
+  √  Red is favoured above 90%
+  √  Kill diff is negative
+
+→ POST /predict - even game, no first blood
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [200 OK, 467B, 89ms]
+  √  Status is 200
+  √  Returns both probabilities and the 8 diff features
+  √  Probabilities are between 0 and 1 and add up to 1
+  √  Close to 50/50
+  √  Missing first blood is treated as neutral (0.5)
+
+→ OPTIONS /predict - browser CORS preflight
+  OPTIONS https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [200 OK, 534B, 60ms]
+  √  Preflight succeeds
+  √  Any origin may call it
+  √  POST is allowed
+
+→ POST /predict - negative value (422)
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [422 Unprocessable Entity, 398B, 79ms]
+  √  Rejected with 422
+  √  Error names the bad field
+
+→ POST /predict - missing field (422)
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [422 Unprocessable Entity, 577B, 74ms]
+  √  Rejected with 422
+  √  Error says red_cs is missing
+
+→ POST /predict - wrong type (422)
+  POST https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/predict [422 Unprocessable Entity, 409B, 76ms]
+  √  Rejected with 422
+  √  Error names the bad field
+
+→ GET /does-not-exist (404)
+  GET https://aeason18--lol-win-predictor-fastapi-app.us-east.modal.run/does-not-exist [404 Not Found, 261B, 84ms]
+  √  Not found
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 10 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 10 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 34 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 7.9s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 2.1kB (approx)                               │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 713ms [min: 60ms, max: 6.4s, s.d.: 1905ms] │
+└───────────────────────────────────────────────────────────────────┘
