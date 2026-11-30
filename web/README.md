@@ -12,7 +12,7 @@ is the small gem in the footer, and the page is marked `noindex`.
 | `styles.css` | Green-crystal and gold-frame theme, matching the overlay's gem art |
 | `site.js` | Header, mobile menu, scroll reveals, video playback |
 | `predict.js` | The prediction form on `oracle.html`: input checks, `POST /predict`, loading, result and error states |
-| `media/` | `hero-gameplay.mp4` (the in-game part, cut so its last frame blends into its first, for a seamless loop), `demo.mp4`, posters |
+| `media/` | `hero-gameplay-v3.mp4` (the in-game part, with crossfades over each cut and its end blended into its start for a seamless loop), `demo.mp4`, posters |
 | `vercel.json` | Clean URLs and cache headers |
 
 The API URL is at the top of `predict.js`. The download button links to the latest GitHub Release
